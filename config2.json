@@ -1,0 +1,59 @@
+{
+    "simulation": {
+        "seed": 120,
+        "map_path": "map.png",
+        "num_ants": 25,
+        "fps": 100,
+        "render": true,
+        "max_steps": 100000,
+        "stop_when_complete": true
+    },
+
+    "stagnation": {
+        "type": "individual"
+    },
+
+    "pheromones": {
+        "search": {
+            "evaporation_rate": 10
+        },
+        "goal": {
+            "evaporation_rate": 10
+        }
+    },
+
+    "ant": {
+        "speed": 1,
+        "randomness": 10,
+        "look_ahead_distance": 10,
+
+        "sensor": {
+            "distance": 10,
+            "angle": 45,
+            "size": 5,
+            "nudge": 20
+        },
+
+        "pheromone_size": 1
+    },
+
+    "goals": [
+        {
+            "id": "goal1",
+            "x": 100,
+            "y": 50,
+            "counter": 100
+        },
+        {
+            "id": "goal2",
+            "x": 50,
+            "y": 500,
+            "counter": 100
+        }
+    ],
+
+    "nest": {
+        "x": 400,
+        "y": 300
+    }
+}
