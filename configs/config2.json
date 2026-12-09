@@ -1,7 +1,7 @@
 {
     "simulation": {
         "seed": 120,
-        "map_path": "map.png",
+        "map_path": "maps/map.png",
         "num_ants": 25,
         "fps": 100,
         "render": true,

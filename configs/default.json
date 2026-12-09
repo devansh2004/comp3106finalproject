@@ -15,9 +15,21 @@
 
     "stagnation": {
         "type": "individual",
-        "exploration_randomness": 45,
-        "exploration_nudge": 2,
-        "recovery_duration": 200
+        "exploration_randomness": 25,
+        "exploration_nudge": 0,
+        "recovery_duration": 800,
+        "swarm_threshold": 0.6,
+
+        "detection": {
+            "progress_timeout": 2000,
+            "goal_fixation": true,
+
+            "spatial": {
+                "enabled": true,
+                "anchor_interval": 200,
+                "anchor_radius": 40
+            }
+        }
     },
 
     "pheromones": {
@@ -38,6 +50,7 @@
         "look_ahead_distance": 10,
         "search_color": [255, 0, 0],
         "return_color": [255, 165, 0],
+        "stagnated_color": [255, 255, 0],
         "initial_direction": [1, 0],
 
         "sensor": {

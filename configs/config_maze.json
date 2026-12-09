@@ -1,0 +1,42 @@
+{
+    "simulation": {
+        "seed": 120,
+        "map_path": "maps/maze.png",
+        "canvas_width": 800,
+        "canvas_height": 600,
+        "num_ants": 25,
+        "fps": 100,
+        "render": true,
+        "max_steps": 100000,
+        "stop_when_complete": true
+    },
+
+    "stagnation": {
+        "type": "individual"
+    },
+    "pheromones": {
+        "search": {
+            "color": [0, 0, 255],
+            "evaporation_rate": 5
+        },
+        "goal": {
+            "color": [0, 255, 0],
+            "evaporation_rate": 5
+        }
+    },
+
+    "goals": [
+        {
+            "id": "goal1",
+            "size": 10,
+            "x": 750,
+            "y": 540,
+            "counter": 100
+        }
+    ],
+
+    "nest": {
+        "x": 50,
+        "y": 100
+    }
+}

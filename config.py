@@ -58,6 +58,7 @@ def validate_config(config):
             "look_ahead_distance": None,
             "search_color": None,
             "return_color": None,
+            "stagnated_color": None,
             "initial_direction": None,
             "pheromone_size": None,
 
@@ -73,7 +74,19 @@ def validate_config(config):
             "type": None,
             "exploration_randomness": None,
             "exploration_nudge": None,
-            "recovery_duration": None
+            "recovery_duration": None,
+            "swarm_threshold": None,
+
+            "detection": {
+                "progress_timeout": None,
+                "goal_fixation": None,
+
+                "spatial": {
+                    "enabled": None,
+                    "anchor_interval": None,
+                    "anchor_radius": None
+                }
+            }
         },
 
         "nest": {
@@ -120,16 +133,8 @@ def validate_config(config):
     # Validate general configuration
     check_required(config, required)
 
-    # Validate stagnation type
-    if config["stagnation"]["type"] not in [
-        "individual",
-        "swarm",
-        "none"
-    ]:
-        raise ValueError(
-            "Invalid stagnation type. "
-            "Expected individual, swarm, or none."
-        )
+    # Validate stagnation configuration
+    validate_stagnation(config["stagnation"])
 
     # Required properties for each individual goal
     required_goal = {
@@ -179,7 +184,86 @@ def validate_config(config):
             )
 
 
-def load_config(path="config.json", default_path="default.json"):
+def validate_stagnation(stagnation):
+
+    detection = stagnation["detection"]
+    spatial = detection["spatial"]
+
+    # Validate stagnation type
+    if stagnation["type"] not in [
+        "individual",
+        "swarm",
+        "none"
+    ]:
+        raise ValueError(
+            "Invalid stagnation type. "
+            "Expected individual, swarm, or none."
+        )
+
+    # Validate recovery duration
+    duration = stagnation["recovery_duration"]
+
+    if type(duration) is not int or duration <= 0:
+        raise ValueError(
+            "recovery_duration must be a positive integer"
+        )
+
+    # Validate swarm threshold
+    threshold = stagnation["swarm_threshold"]
+
+    if (
+        type(threshold) not in (int, float)
+        or not 0 < threshold <= 1
+    ):
+        raise ValueError(
+            "swarm_threshold must be greater than 0 "
+            "and less than or equal to 1"
+        )
+
+    # Validate progress timeout
+    timeout = detection["progress_timeout"]
+
+    if timeout is not None:
+
+        if type(timeout) is not int or timeout <= 0:
+            raise ValueError(
+                "progress_timeout must be a positive "
+                "integer or null"
+            )
+
+    # Validate goal fixation
+    if type(detection["goal_fixation"]) is not bool:
+        raise ValueError(
+            "goal_fixation must be a boolean"
+        )
+
+    # Validate spatial stagnation
+    if type(spatial["enabled"]) is not bool:
+        raise ValueError(
+            "spatial.enabled must be a boolean"
+        )
+
+    # Validate anchor interval
+    interval = spatial["anchor_interval"]
+
+    if type(interval) is not int or interval <= 0:
+        raise ValueError(
+            "anchor_interval must be a positive integer"
+        )
+
+    # Validate anchor radius
+    radius = spatial["anchor_radius"]
+
+    if (
+        type(radius) not in (int, float)
+        or not 0 < radius < float("inf")
+    ):
+        raise ValueError(
+            "anchor_radius must be a finite positive number"
+        )
+
+
+def load_config(path="configs/config1.json", default_path="configs/default.json"):
 
     # Load default configuration
     with open(default_path, "r", encoding="utf-8") as file:

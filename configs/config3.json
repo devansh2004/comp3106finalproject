@@ -1,0 +1,47 @@
+{
+    "simulation": {
+        "seed": 120,
+        "map_path": "maps/map3.png",
+        "num_ants": 25,
+        "fps": 100,
+        "render": true,
+        "max_steps": 100000,
+        "stop_when_complete": true
+    },
+
+    "stagnation": {
+        "type": "individual"
+    },
+
+    "goals": [
+        {
+            "id": "goal1",
+            "x": 100,
+            "y": 550,
+            "counter": 100
+        },
+        {
+            "id": "goal2",
+            "x": 700,
+            "y": 550,
+            "counter": 100
+        },
+        {
+            "id": "goal1",
+            "x": 100,
+            "y": 50,
+            "counter": 100
+        },
+        {
+            "id": "goal2",
+            "x": 700,
+            "y": 50,
+            "counter": 100
+        }
+    ],
+
+    "nest": {
+        "x": 50,
+        "y": 300
+    }
+}

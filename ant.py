@@ -18,6 +18,7 @@ class Ant:
         # Ant properties
         self.search_color = tuple(ant_config["search_color"])
         self.return_color = tuple(ant_config["return_color"])
+        self.stagnated_color = tuple(ant_config["stagnated_color"])
         self.color = self.search_color
 
         self.size = ant_config["size"]
@@ -26,7 +27,9 @@ class Ant:
         self.look_ahead_distance = ant_config["look_ahead_distance"]
 
         self.vector = pygame.math.Vector2(
-            ant_config["initial_direction"]
+            #ant_config["initial_direction"]
+            random.uniform(-1, 1),
+            random.uniform(-1, 1)
         )
 
         # Environment properties
@@ -63,7 +66,7 @@ class Ant:
             max(self.goal_pheromone_color)
         )
 
-        # Stagnation configuration
+        # Stagnation behaviour configuration
         self.stagnation_type = stagnation_config["type"]
 
         self.exploration_randomness = stagnation_config[
@@ -78,14 +81,38 @@ class Ant:
             "recovery_duration"
         ]
 
-        # Stagnation state
+        # Stagnation detection configuration
+        detection_config = stagnation_config["detection"]
+
+        self.progress_timeout = detection_config["progress_timeout"]
+        self.goal_fixation = detection_config["goal_fixation"]
+
+        spatial_config = detection_config["spatial"]
+
+        self.spatial_enabled = spatial_config["enabled"]
+        self.anchor_interval = spatial_config["anchor_interval"]
+        self.anchor_radius = spatial_config["anchor_radius"]
+
+        # Stagnation behaviour state
         self.stagnated = False
-        self.stagnation_counter = 0
-        self.recovery_counter = 0
+        self.recovery_counter = self.recovery_duration
+
+        # Initialize progress tracking
+        self.reset_progress()
+
+
+    # --------------------------------------------------
+    # Rendering and pheromone deposition
+    # --------------------------------------------------
 
     def draw(self, surface):
-        if self.reached_goal:
+
+        if self.stagnated:
+            self.color = self.stagnated_color
+
+        elif self.reached_goal:
             self.color = self.return_color
+
         else:
             self.color = self.search_color
 
@@ -97,6 +124,7 @@ class Ant:
         )
 
     def deposit_pheromone(self, surface):
+
         color = (
             self.goal_pheromone_color
             if self.reached_goal
@@ -110,50 +138,10 @@ class Ant:
             self.pheromone_size
         )
 
-    def is_wall(self, screen, x, y):
-        # Treat out-of-bounds positions as walls
-        if not (
-            0 <= x < screen.get_width()
-            and 0 <= y < screen.get_height()
-        ):
-            return True
 
-        return screen.get_at(
-            (int(x), int(y))
-        )[:3] == self.wall_color
-
-    def check_stagnation(self, progress):
-        # TODO: Implement individual stagnation detection.
-        #
-        # progress = 1: Collected or delivered food
-        # progress = 0: No collection or delivery
-        # progress = -1: Reached a depleted goal
-        #
-        # Return True when stagnation is detected.
-
-        return False
-
-    def update_stagnation(self, progress):
-
-        # Only handle individual stagnation here
-        if self.stagnation_type != "individual":
-            return
-
-        # Handle recovery
-        if self.stagnated:
-
-            self.recovery_counter -= 1
-
-            if self.recovery_counter <= 0:
-                self.stagnated = False
-                self.stagnation_counter = 0
-                self.recovery_counter = 0
-
-        # Check for stagnation during normal behaviour
-        elif self.check_stagnation(progress):
-
-            self.stagnated = True
-            self.recovery_counter = self.recovery_duration
+    # --------------------------------------------------
+    # Main ant update
+    # --------------------------------------------------
 
     def update(
         self,
@@ -164,12 +152,41 @@ class Ant:
         swarm_stagnated=False
     ):
 
-        # Determine stagnation state
+        # Update swarm-controlled behaviour
         if self.stagnation_type == "swarm":
+
+            # Reset progress when swarm recovery finishes
+            if self.stagnated and not swarm_stagnated:
+                self.reset_progress()
+
             self.stagnated = swarm_stagnated
 
         elif self.stagnation_type == "none":
             self.stagnated = False
+
+        # Update movement
+        moved = self.move(map_image, pheromone_map)
+
+        # Update all progress information
+        progress = self.update_progress(
+            map_image,
+            goals,
+            nest,
+            moved
+        )
+
+        # Update stagnation behaviour
+        self.update_stagnation()
+
+        # Return environmental feedback to main
+        return progress
+
+
+    # --------------------------------------------------
+    # Movement and sensing
+    # --------------------------------------------------
+
+    def move(self, map_image, pheromone_map):
 
         # Select movement behaviour
         if self.stagnated:
@@ -237,9 +254,6 @@ class Ant:
         look_x = new_x + direction.x * self.look_ahead_distance
         look_y = new_y + direction.y * self.look_ahead_distance
 
-        # Default progress
-        progress = 0
-
         # Check for walls
         if (
             self.is_wall(map_image, look_x, look_y)
@@ -247,13 +261,84 @@ class Ant:
         ):
             self.vector.rotate_ip(random.uniform(90, 270))
 
-        else:
+            return False
 
-            # Move only if the position is valid
-            self.x = new_x
-            self.y = new_y
+        # Move only if the position is valid
+        self.x = new_x
+        self.y = new_y
 
-            # Check destination
+        return True
+
+    def is_wall(self, screen, x, y):
+
+        # Treat out-of-bounds positions as walls
+        if not (
+            0 <= x < screen.get_width()
+            and 0 <= y < screen.get_height()
+        ):
+            return True
+
+        return screen.get_at((int(x), int(y)))[:3] == self.wall_color
+
+    def check_square(self, pheromone_map, x, y):
+
+        total = 0
+        count = 0
+
+        # Determine which pheromone channel to follow
+        channel = (
+            self.search_channel
+            if self.reached_goal
+            else self.goal_channel
+        )
+
+        for dx in range(-self.sensor_size, self.sensor_size + 1):
+            for dy in range(-self.sensor_size, self.sensor_size + 1):
+
+                px = int(x) + dx
+                py = int(y) + dy
+
+                if (
+                    0 <= px < pheromone_map.get_width()
+                    and 0 <= py < pheromone_map.get_height()
+                ):
+
+                    color = pheromone_map.get_at((px, py))
+
+                    total += color[channel]
+                    count += 1
+
+        return total / count if count else 0
+
+
+    # --------------------------------------------------
+    # Progress tracking
+    # --------------------------------------------------
+
+    def reset_progress(self):
+
+        # Progress timeout tracking
+        self.progress_counter = 0
+
+        # Goal fixation tracking
+        self.goal_fixated = False
+
+        # Spatial progress tracking
+        self.anchor_position = pygame.Vector2(
+            self.x, self.y
+        )
+
+        self.anchor_counter = 0
+        self.anchor_max_distance = 0
+        self.spatial_stagnated = False
+
+    def update_progress(self, map_image, goals, nest, moved):
+
+        progress = 0
+
+        # Check destination after successful movement
+        if moved:
+
             if self.reached_goal:
                 progress = self.check_reached_nest(
                     map_image, nest
@@ -263,18 +348,76 @@ class Ant:
                     map_image, goals
                 )
 
-        # Update individual stagnation state
-        self.update_stagnation(progress)
+        # Successful food collection or delivery
+        if progress == 1:
 
-        # Return progress to main
+            self.reset_progress()
+
+            return progress
+
+        # Skip stagnation tracking when disabled
+        if self.stagnation_type == "none":
+            return progress
+
+        # Pause progress tracking during recovery
+        if self.stagnated:
+            return progress
+
+        # Update goal fixation state
+        self.goal_fixated = progress == -1
+
+        # Update time without successful progress
+        self.progress_counter += 1
+
+        # Update spatial progress
+        self.update_spatial_progress()
+
         return progress
 
+    def update_spatial_progress(self):
+
+        if not self.spatial_enabled:
+            self.spatial_stagnated = False
+            return
+
+        # Calculate distance from the anchor
+        position = pygame.Vector2(self.x, self.y)
+
+        distance = position.distance_to(
+            self.anchor_position
+        )
+
+        # Record the furthest distance from the anchor
+        self.anchor_max_distance = max(
+            self.anchor_max_distance,
+            distance
+        )
+
+        self.anchor_counter += 1
+
+        # Check spatial progress after the specified interval
+        if self.anchor_counter >= self.anchor_interval:
+
+            self.spatial_stagnated = (
+                self.anchor_max_distance < self.anchor_radius
+            )
+
+            # Create a new anchor for the next interval
+            self.anchor_position = position
+            self.anchor_counter = 0
+            self.anchor_max_distance = 0
+
+        # Clear spatial stagnation if the ant escapes
+        # the current anchor radius
+        elif distance >= self.anchor_radius:
+
+            self.spatial_stagnated = False
+
     def check_reached_goal(self, map_image, goals):
+
         if not self.reached_goal:
 
-            color = map_image.get_at(
-                (int(self.x), int(self.y))
-            )[:3]
+            color = map_image.get_at((int(self.x), int(self.y)))[:3]
 
             for goal in goals:
 
@@ -303,11 +446,10 @@ class Ant:
         return 0
 
     def check_reached_nest(self, map_image, nest):
+
         if self.reached_goal:
 
-            color = map_image.get_at(
-                (int(self.x), int(self.y))
-            )[:3]
+            color = map_image.get_at((int(self.x), int(self.y)))[:3]
 
             if color == nest.color:
 
@@ -328,31 +470,48 @@ class Ant:
 
         return 0
 
-    def check_square(self, pheromone_map, x, y):
-        total = 0
-        count = 0
 
-        # Determine which pheromone channel to follow
-        channel = (
-            self.search_channel
-            if self.reached_goal
-            else self.goal_channel
-        )
+    # --------------------------------------------------
+    # Stagnation detection and behaviour
+    # --------------------------------------------------
 
-        for dx in range(-self.sensor_size, self.sensor_size + 1):
-            for dy in range(-self.sensor_size, self.sensor_size + 1):
+    def check_stagnation(self):
 
-                px = int(x) + dx
-                py = int(y) + dy
+        # Check goal fixation
+        if self.goal_fixation and self.goal_fixated:
+            return True
 
-                if (
-                    0 <= px < pheromone_map.get_width()
-                    and 0 <= py < pheromone_map.get_height()
-                ):
+        # Check search or return timeout
+        if (
+            self.progress_timeout is not None
+            and self.progress_counter >= self.progress_timeout
+        ):
+            return True
 
-                    color = pheromone_map.get_at((px, py))
+        # Check spatial stagnation
+        if self.spatial_enabled and self.spatial_stagnated:
+            return True
 
-                    total += color[channel]
-                    count += 1
+        return False
 
-        return total / count if count else 0
+    def update_stagnation(self):
+
+        if self.stagnation_type != "individual":
+            return
+
+        # Handle recovery
+        if self.stagnated:
+
+            self.recovery_counter -= 1
+
+            if self.recovery_counter <= 0:
+
+                self.stagnated = False
+                self.recovery_counter = self.recovery_duration
+
+                self.reset_progress()
+
+        # Check for stagnation
+        elif self.check_stagnation():
+
+            self.stagnated = True
