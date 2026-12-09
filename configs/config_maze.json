@@ -17,11 +17,11 @@
     "pheromones": {
         "search": {
             "color": [0, 0, 255],
-            "evaporation_rate": 5
+            "evaporation_rate": 20
         },
         "goal": {
             "color": [0, 255, 0],
-            "evaporation_rate": 5
+            "evaporation_rate": 20
         }
     },
 

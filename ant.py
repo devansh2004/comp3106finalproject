@@ -259,7 +259,7 @@ class Ant:
             self.is_wall(map_image, look_x, look_y)
             or self.is_wall(map_image, new_x, new_y)
         ):
-            self.vector.rotate_ip(random.uniform(90, 270))
+            self.vector.rotate_ip(random.uniform(-30, 30))
 
             return False
 
