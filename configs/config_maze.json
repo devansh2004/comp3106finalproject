@@ -12,7 +12,7 @@
     },
 
     "stagnation": {
-        "type": "individual"
+        "type": "swarm"
     },
     "pheromones": {
         "search": {
@@ -24,7 +24,9 @@
             "evaporation_rate": 20
         }
     },
-
+    "ant": {
+        "speed": 2
+    },
     "goals": [
         {
             "id": "goal1",

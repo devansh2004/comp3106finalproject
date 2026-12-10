@@ -1,0 +1,4 @@
+{
+    "backend": "gpu",
+    "simulation_file": "main_gpu.py"
+}

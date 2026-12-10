@@ -1,0 +1,52 @@
+{
+    "experiment_id": "2026-12-09_13-21-00_583248_gpu",
+    "backend": "gpu",
+    "backends": [
+        "gpu"
+    ],
+    "config_directory": "configs",
+    "num_configs": 8,
+    "valid_configs": [
+        "config1",
+        "config2",
+        "config3",
+        "config_bend",
+        "config_blank",
+        "config_dots",
+        "config_maze",
+        "config_spiral"
+    ],
+    "runs_per_group": 1,
+    "total_runs": 16,
+    "scheduled_runs": 16,
+    "groups": {
+        "group1": "swarm",
+        "group2": "individual"
+    },
+    "configs": [
+        "config1",
+        "config2",
+        "config3",
+        "config_bend",
+        "config_blank",
+        "config_dots",
+        "config_maze",
+        "config_spiral"
+    ],
+    "completed_configs": [
+        "gpu/config1",
+        "gpu/config2",
+        "gpu/config3",
+        "gpu/config_bend",
+        "gpu/config_blank",
+        "gpu/config_dots",
+        "gpu/config_maze",
+        "gpu/config_spiral"
+    ],
+    "failed_configs": [],
+    "completed_backends": [
+        "gpu"
+    ],
+    "failed_backends": [],
+    "status": "completed"
+}

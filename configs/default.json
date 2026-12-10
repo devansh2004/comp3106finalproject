@@ -69,14 +69,6 @@
         "counter": 100,
 
         "attraction_rings": [
-            {
-                "radius_offset": 30,
-                "strength": 20
-            },
-            {
-                "radius_offset": 20,
-                "strength": 50
-            }
         ],
 
         "font": {

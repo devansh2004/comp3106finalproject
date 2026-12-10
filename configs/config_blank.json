@@ -2,7 +2,7 @@
     "simulation": {
         "seed": 120,
         "map_path": "maps/blank.png",
-        "num_ants": 25,
+        "num_ants": 50,
         "fps": 100,
         "render": true,
         "max_steps": 100000,

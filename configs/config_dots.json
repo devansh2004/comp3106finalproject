@@ -1,0 +1,29 @@
+{
+    "simulation": {
+        "seed": 120,
+        "map_path": "maps/dots.png",
+        "num_ants": 50,
+        "fps": 100,
+        "render": true,
+        "max_steps": 100000,
+        "stop_when_complete": true
+    },
+
+    "stagnation": {
+        "type": "individual"
+    },
+
+    "goals": [
+        {
+            "id": "goal1",
+            "x": 750,
+            "y": 550,
+            "counter": 100
+        }
+    ],
+
+    "nest": {
+        "x": 50,
+        "y": 50
+    }
+}

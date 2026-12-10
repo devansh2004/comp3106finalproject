@@ -27,13 +27,13 @@
             "counter": 100
         },
         {
-            "id": "goal1",
+            "id": "goal3",
             "x": 100,
             "y": 50,
             "counter": 100
         },
         {
-            "id": "goal2",
+            "id": "goal4",
             "x": 700,
             "y": 50,
             "counter": 100
