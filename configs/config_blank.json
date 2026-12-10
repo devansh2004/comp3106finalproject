@@ -1,6 +1,6 @@
 {
     "simulation": {
-        "seed": 120,
+        "seed": 33,
         "map_path": "maps/blank.png",
         "num_ants": 50,
         "fps": 100,

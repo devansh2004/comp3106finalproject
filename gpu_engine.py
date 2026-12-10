@@ -25,6 +25,7 @@ class GPUEngine:
         spatial = detection["spatial"]
 
         # Simulation properties
+        self.seed = int(simulation["seed"]) % (2 ** 32)
         self.width = simulation["canvas_width"]
         self.height = simulation["canvas_height"]
         self.num_ants = simulation["num_ants"]
@@ -183,6 +184,10 @@ class GPUEngine:
             ti.i32, shape=self.num_ants
         )
 
+        self.random_states = ti.field(
+            ti.u32, shape=self.num_ants
+        )
+
         # ----------------------------------------------
         # GPU stagnation fields
         # ----------------------------------------------
@@ -294,7 +299,8 @@ class GPUEngine:
 
         self.initialize(
             float(config["nest"]["x"]),
-            float(config["nest"]["y"])
+            float(config["nest"]["y"]),
+            self.seed
         )
 
         # Upload initial goal counters
@@ -313,11 +319,52 @@ class GPUEngine:
         )
 
     # --------------------------------------------------
+    # Seeded random-number generator
+    # --------------------------------------------------
+
+    @ti.func
+    def initialize_random_state(self, i, seed):
+
+        # Generate a unique seeded state for each ant
+        state = seed + ti.cast(i + 1, ti.u32) * ti.u32(747796405)
+
+        # Mix the initial seed
+        state = (state ^ (state >> 16)) * ti.u32(0x7feb352d)
+        state = (state ^ (state >> 15)) * ti.u32(0x846ca68b)
+        state = state ^ (state >> 16)
+
+        # Xorshift32 requires a nonzero state
+        if state == 0:
+            state = ti.u32(1)
+
+        self.random_states[i] = state
+
+    @ti.func
+    def random_float(self, i):
+
+        # Xorshift32 random-number generator
+        state = self.random_states[i]
+
+        state ^= state << 13
+        state ^= state >> 17
+        state ^= state << 5
+
+        self.random_states[i] = state
+
+        # Return a random float between 0 and 1
+        return ti.cast(state >> 8, ti.f32) / 16777216.0
+
+    # --------------------------------------------------
     # Initialization
     # --------------------------------------------------
 
     @ti.kernel
-    def initialize(self, nest_x: ti.f32, nest_y: ti.f32):
+    def initialize(
+        self,
+        nest_x: ti.f32,
+        nest_y: ti.f32,
+        seed: ti.u32
+    ):
 
         for i in range(self.num_ants):
 
@@ -327,7 +374,9 @@ class GPUEngine:
             self.anchor_positions[i] = position
 
             # Random starting direction
-            angle = ti.random(ti.f32) * 2.0 * math.pi
+            self.initialize_random_state(i, seed)
+
+            angle = self.random_float(i) * 2.0 * math.pi
 
             self.directions[i] = ti.Vector([
                 ti.cos(angle),
@@ -594,7 +643,7 @@ class GPUEngine:
 
             # Natural wandering
             angle = (
-                ti.random(ti.f32) * 2.0 - 1.0
+                self.random_float(i) * 2.0 - 1.0
             ) * randomness
 
             direction = self.rotate(
@@ -677,7 +726,7 @@ class GPUEngine:
             ):
 
                 bounce_angle = (
-                    90.0 + ti.random(ti.f32) * 180.0
+                    90.0 + self.random_float(i) * 180.0
                 )
 
                 direction = self.rotate(

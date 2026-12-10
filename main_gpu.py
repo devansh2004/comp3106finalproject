@@ -11,7 +11,7 @@ from main import SimulationControls, invert_map
 from gpu_engine import GPUEngine
 
 
-MAIN_CONFIG_PATH = "configs/config_dots.json"
+MAIN_CONFIG_PATH = "configs/config_blank.json"
 
 DEFAULT_CONFIG_PATH = "configs/default.json"
 

@@ -9,7 +9,7 @@ from nest import Nest
 from config import load_config
 
 num = 3
-MAIN_CONFIG_PATH = f"configs/config_spiral.json"
+MAIN_CONFIG_PATH = f"configs/config_blank.json"
 
 
 def invert_map(map_image):
