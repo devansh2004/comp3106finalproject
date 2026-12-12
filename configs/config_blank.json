@@ -2,7 +2,7 @@
     "simulation": {
         "seed": 33,
         "map_path": "maps/blank.png",
-        "num_ants": 50,
+        "num_ants": 25,
         "fps": 100,
         "render": true,
         "max_steps": 100000,
@@ -10,7 +10,7 @@
     },
 
     "stagnation": {
-        "type": "individual"
+        "type": "swarm"
     },
 
     "goals": [

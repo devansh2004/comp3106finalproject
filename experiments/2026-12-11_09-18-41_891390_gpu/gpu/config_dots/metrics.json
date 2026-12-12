@@ -1,0 +1,221 @@
+{
+    "config_name": "config_dots",
+    "backend": "gpu",
+    "runs_per_group": 3,
+    "seeds": [
+        120,
+        121,
+        122
+    ],
+    "status": "completed",
+    "completed_runs": 6,
+    "total_runs": 6,
+    "group1": {
+        "stagnation_type": "swarm",
+        "runs": [
+            {
+                "seed": 120,
+                "map_path": "maps/dots.png",
+                "compute_backend": "Arch.vulkan",
+                "stagnation_type": "swarm",
+                "num_ants": 50,
+                "completed": false,
+                "termination_reason": "max_steps",
+                "steps_taken": 100000,
+                "completion_step": null,
+                "max_steps": 100000,
+                "execution_time_seconds": 185.3815070000128,
+                "total_food": 100,
+                "food_delivered": 70,
+                "food_remaining": 5,
+                "food_in_transit": 25,
+                "completion_percentage": 70.0,
+                "stagnation_events": 35,
+                "exploratory_ant_steps": 1400000,
+                "exploration_percentage": 28.000000000000004,
+                "depleted_goal_contacts": 0,
+                "goal_results": {
+                    "goal1": {
+                        "initial_food": 100,
+                        "food_collected": 95,
+                        "food_remaining": 5,
+                        "depletion_step": null
+                    }
+                },
+                "run_id": 1,
+                "backend": "gpu",
+                "steps_per_second": 539.4281318470083
+            },
+            {
+                "seed": 121,
+                "map_path": "maps/dots.png",
+                "compute_backend": "Arch.vulkan",
+                "stagnation_type": "swarm",
+                "num_ants": 50,
+                "completed": false,
+                "termination_reason": "max_steps",
+                "steps_taken": 100000,
+                "completion_step": null,
+                "max_steps": 100000,
+                "execution_time_seconds": 185.72780920000514,
+                "total_food": 100,
+                "food_delivered": 45,
+                "food_remaining": 37,
+                "food_in_transit": 18,
+                "completion_percentage": 45.0,
+                "stagnation_events": 36,
+                "exploratory_ant_steps": 1430000,
+                "exploration_percentage": 28.599999999999998,
+                "depleted_goal_contacts": 0,
+                "goal_results": {
+                    "goal1": {
+                        "initial_food": 100,
+                        "food_collected": 63,
+                        "food_remaining": 37,
+                        "depletion_step": null
+                    }
+                },
+                "run_id": 2,
+                "backend": "gpu",
+                "steps_per_second": 538.4223312100385
+            },
+            {
+                "seed": 122,
+                "map_path": "maps/dots.png",
+                "compute_backend": "Arch.vulkan",
+                "stagnation_type": "swarm",
+                "num_ants": 50,
+                "completed": false,
+                "termination_reason": "max_steps",
+                "steps_taken": 100000,
+                "completion_step": null,
+                "max_steps": 100000,
+                "execution_time_seconds": 185.5825843000057,
+                "total_food": 100,
+                "food_delivered": 42,
+                "food_remaining": 31,
+                "food_in_transit": 27,
+                "completion_percentage": 42.0,
+                "stagnation_events": 36,
+                "exploratory_ant_steps": 1400000,
+                "exploration_percentage": 28.000000000000004,
+                "depleted_goal_contacts": 0,
+                "goal_results": {
+                    "goal1": {
+                        "initial_food": 100,
+                        "food_collected": 69,
+                        "food_remaining": 31,
+                        "depletion_step": null
+                    }
+                },
+                "run_id": 3,
+                "backend": "gpu",
+                "steps_per_second": 538.8436656229759
+            }
+        ]
+    },
+    "group2": {
+        "stagnation_type": "individual",
+        "runs": [
+            {
+                "seed": 120,
+                "map_path": "maps/dots.png",
+                "compute_backend": "Arch.vulkan",
+                "stagnation_type": "individual",
+                "num_ants": 50,
+                "completed": false,
+                "termination_reason": "max_steps",
+                "steps_taken": 100000,
+                "completion_step": null,
+                "max_steps": 100000,
+                "execution_time_seconds": 156.80344089999562,
+                "total_food": 100,
+                "food_delivered": 67,
+                "food_remaining": 5,
+                "food_in_transit": 28,
+                "completion_percentage": 67.0,
+                "stagnation_events": 1849,
+                "exploratory_ant_steps": 1474212,
+                "exploration_percentage": 29.48424,
+                "depleted_goal_contacts": 0,
+                "goal_results": {
+                    "goal1": {
+                        "initial_food": 100,
+                        "food_collected": 95,
+                        "food_remaining": 5,
+                        "depletion_step": null
+                    }
+                },
+                "run_id": 1,
+                "backend": "gpu",
+                "steps_per_second": 637.7411071213476
+            },
+            {
+                "seed": 121,
+                "map_path": "maps/dots.png",
+                "compute_backend": "Arch.vulkan",
+                "stagnation_type": "individual",
+                "num_ants": 50,
+                "completed": false,
+                "termination_reason": "max_steps",
+                "steps_taken": 100000,
+                "completion_step": null,
+                "max_steps": 100000,
+                "execution_time_seconds": 157.42125579999993,
+                "total_food": 100,
+                "food_delivered": 79,
+                "food_remaining": 0,
+                "food_in_transit": 21,
+                "completion_percentage": 79.0,
+                "stagnation_events": 1869,
+                "exploratory_ant_steps": 1488499,
+                "exploration_percentage": 29.76998,
+                "depleted_goal_contacts": 530,
+                "goal_results": {
+                    "goal1": {
+                        "initial_food": 100,
+                        "food_collected": 100,
+                        "food_remaining": 0,
+                        "depletion_step": 96293
+                    }
+                },
+                "run_id": 2,
+                "backend": "gpu",
+                "steps_per_second": 635.2382306430568
+            },
+            {
+                "seed": 122,
+                "map_path": "maps/dots.png",
+                "compute_backend": "Arch.vulkan",
+                "stagnation_type": "individual",
+                "num_ants": 50,
+                "completed": false,
+                "termination_reason": "max_steps",
+                "steps_taken": 100000,
+                "completion_step": null,
+                "max_steps": 100000,
+                "execution_time_seconds": 157.43769099999918,
+                "total_food": 100,
+                "food_delivered": 87,
+                "food_remaining": 1,
+                "food_in_transit": 12,
+                "completion_percentage": 87.0,
+                "stagnation_events": 1842,
+                "exploratory_ant_steps": 1468269,
+                "exploration_percentage": 29.365380000000002,
+                "depleted_goal_contacts": 0,
+                "goal_results": {
+                    "goal1": {
+                        "initial_food": 100,
+                        "food_collected": 99,
+                        "food_remaining": 1,
+                        "depletion_step": null
+                    }
+                },
+                "run_id": 3,
+                "backend": "gpu",
+                "steps_per_second": 635.1719169966773
+            }
+        ]
+    }
+}

@@ -20,7 +20,7 @@ DEFAULT_CONFIG_PATH = "configs/default.json"
 
 DEFAULT_BACKEND = "gpu"
 
-DEFAULT_RUNS = 1
+DEFAULT_RUNS = 3
 
 
 # --------------------------------------------------

@@ -1,0 +1,205 @@
+{
+    "simulation": {
+        "seed": 120,
+        "invert_map": true,
+        "canvas_width": 800,
+        "canvas_height": 600,
+        "fps": 100,
+        "num_ants": 25,
+        "wall_color": [
+            255,
+            255,
+            255
+        ],
+        "background_color": [
+            0,
+            0,
+            0
+        ],
+        "max_steps": 100000,
+        "stop_when_complete": true,
+        "render": false,
+        "map_path": "maps/map3.png"
+    },
+    "stagnation": {
+        "type": "swarm",
+        "exploration_randomness": 25,
+        "exploration_nudge": 0,
+        "recovery_duration": 800,
+        "swarm_threshold": 0.6,
+        "detection": {
+            "progress_timeout": 2000,
+            "goal_fixation": true,
+            "spatial": {
+                "enabled": true,
+                "anchor_interval": 200,
+                "anchor_radius": 40
+            }
+        }
+    },
+    "pheromones": {
+        "search": {
+            "color": [
+                0,
+                0,
+                255
+            ],
+            "evaporation_rate": 10
+        },
+        "goal": {
+            "color": [
+                0,
+                255,
+                0
+            ],
+            "evaporation_rate": 10
+        }
+    },
+    "ant": {
+        "size": 5,
+        "speed": 1,
+        "randomness": 10,
+        "look_ahead_distance": 10,
+        "search_color": [
+            255,
+            0,
+            0
+        ],
+        "return_color": [
+            255,
+            165,
+            0
+        ],
+        "stagnated_color": [
+            255,
+            255,
+            0
+        ],
+        "initial_direction": [
+            1,
+            0
+        ],
+        "sensor": {
+            "distance": 10,
+            "angle": 45,
+            "size": 5,
+            "nudge": 20
+        },
+        "pheromone_size": 1
+    },
+    "nest": {
+        "size": 25,
+        "color": [
+            255,
+            0,
+            255
+        ],
+        "counter": 0,
+        "font": {
+            "name": "Arial",
+            "size": 16,
+            "bold": true,
+            "color": [
+                0,
+                0,
+                0
+            ]
+        },
+        "x": 50,
+        "y": 300
+    },
+    "goals": [
+        {
+            "size": 25,
+            "color": [
+                0,
+                255,
+                0
+            ],
+            "counter": 100,
+            "attraction_rings": [],
+            "font": {
+                "name": "Arial",
+                "size": 16,
+                "bold": true,
+                "color": [
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "id": "goal1",
+            "x": 100,
+            "y": 550
+        },
+        {
+            "size": 25,
+            "color": [
+                0,
+                255,
+                0
+            ],
+            "counter": 100,
+            "attraction_rings": [],
+            "font": {
+                "name": "Arial",
+                "size": 16,
+                "bold": true,
+                "color": [
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "id": "goal2",
+            "x": 700,
+            "y": 550
+        },
+        {
+            "size": 25,
+            "color": [
+                0,
+                255,
+                0
+            ],
+            "counter": 100,
+            "attraction_rings": [],
+            "font": {
+                "name": "Arial",
+                "size": 16,
+                "bold": true,
+                "color": [
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "id": "goal3",
+            "x": 100,
+            "y": 50
+        },
+        {
+            "size": 25,
+            "color": [
+                0,
+                255,
+                0
+            ],
+            "counter": 100,
+            "attraction_rings": [],
+            "font": {
+                "name": "Arial",
+                "size": 16,
+                "bold": true,
+                "color": [
+                    0,
+                    0,
+                    0
+                ]
+            },
+            "id": "goal4",
+            "x": 700,
+            "y": 50
+        }
+    ]
+}
